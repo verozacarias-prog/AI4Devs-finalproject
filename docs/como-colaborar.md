@@ -50,12 +50,13 @@ milestone de la entrega, y su avance se sigue en el
 
 ```sh
 git config core.hooksPath .githooks   # activa el hook de pre-commit
-claude plugin install fastapi-harness@fastapi-harness --scope project   # los hooks del asistente
+claude plugin marketplace add ./.claude/fastapi-harness                 # de dónde salen los hooks del asistente
+claude plugin install fastapi-harness@platita-harness --scope project   # los hooks del asistente
 cd site && npm install                # solo para ver o regenerar el portal
 ```
 
-Sin la segunda línea, esa copia trabaja sin los hooks del asistente. Qué controla cada uno está
-en el [flujo de trabajo con IA](flujo-de-trabajo-con-ia.md#hooks), y de dónde vienen y cómo
+Sin la segunda y la tercera línea, esa copia trabaja sin los hooks del asistente. Qué controla
+cada uno está en el [flujo de trabajo con IA](flujo-de-trabajo-con-ia.md#hooks), y de dónde vienen y cómo
 apagar el de los tests para explorar en local, en su
 [apartado del plugin](flujo-de-trabajo-con-ia.md#plugin).
 

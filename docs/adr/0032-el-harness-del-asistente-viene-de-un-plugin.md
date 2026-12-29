@@ -14,9 +14,20 @@ otro proyecto Python y FastAPI.
 ## Decisión
 
 1. **Vienen de un plugin de Claude Code,** `fastapi-harness`, del repositorio público
-   `verozacarias-prog/fastapi-harness`, que es también su marketplace. `.claude/settings.json`
-   lo declara y lo fija en un tag. Cada clon lo instala una vez:
-   `claude plugin install fastapi-harness@fastapi-harness --scope project`.
+   `verozacarias-prog/fastapi-harness`. Platita lo toma de un marketplace propio,
+   `platita-harness`, que es un archivo de este repositorio:
+   `.claude/fastapi-harness/.claude-plugin/marketplace.json`. Ese archivo fija el tag, y
+   `.claude/settings.json` lo declara. Cada clon lo instala una vez, desde la raíz:
+
+   ```sh
+   claude plugin marketplace add ./.claude/fastapi-harness
+   claude plugin install fastapi-harness@platita-harness --scope project
+   ```
+
+   El marketplace es propio porque Claude Code los registra por usuario y por nombre, con una
+   sola versión: si dos proyectos de una misma máquina comparten el del plugin, actualizar uno
+   desinstala el otro. Con un nombre por proyecto, cada uno toma, cambia o quita su versión sin
+   tocar a los demás.
 2. **Qué controlan los hooks lo sigue decidiendo el ADR 0031;** este decide de dónde vienen.
    Lo que es solo de Platita está en `.claude/fastapi-harness.json`:
    - `frontend/e2e/compose.env` como archivo que se puede leer;
@@ -36,17 +47,21 @@ otro proyecto Python y FastAPI.
    `fastapi-harness:pr-reviewer`.
 5. **Los tests de los hooks** corren en el pipeline del plugin, donde cambian. El de Platita ya
    no los corre.
-6. **Una versión nueva** se toma en un pull request que cambia `ref` en `.claude/settings.json`.
-   `claude plugin update` no alcanza: cada clon la instala con los pasos de
-   [«Tomar una versión nueva»](https://github.com/verozacarias-prog/fastapi-harness#tomar-una-versión-nueva)
-   del README del plugin.
+6. **Una versión nueva** se toma en un pull request que cambia `ref` en el archivo del
+   marketplace propio. Después, cada clon la instala:
+
+   ```sh
+   claude plugin marketplace update platita-harness
+   claude plugin update fastapi-harness@platita-harness --scope project
+   ```
+
 7. **Este ADR es el único lugar de la especificación que nombra el plugin,** junto con el
-   [apartado del plugin](../flujo-de-trabajo-con-ia.md#plugin) del flujo de trabajo con IA y el
-   comando de instalación de [cómo colaborar](../como-colaborar.md). El resto habla de cada
+   [apartado del plugin](../flujo-de-trabajo-con-ia.md#plugin) del flujo de trabajo con IA y
+   los comandos de instalación de [cómo colaborar](../como-colaborar.md). El resto habla de cada
    pieza por su rol: `/ticket`, `/spec-drift`, `/security-audit`, `/ui-states` y `pr-reviewer`
    son los nombres de Platita, y ese apartado dice cómo se invoca cada una. Cambiar de harness
-   es cambiar `.claude/settings.json`, su configuración, ese apartado y ese comando, y escribir
-   un ADR nuevo que reemplace a este.
+   es cambiar `.claude/settings.json`, el marketplace propio, su configuración, ese apartado y
+   esos comandos, y escribir un ADR nuevo que reemplace a este.
 
 ## Consecuencias
 
@@ -56,6 +71,7 @@ otro proyecto Python y FastAPI.
 - Sirve para otros proyectos Python y FastAPI, con su propia configuración.
 - Platita toma una versión nueva cuando decide, y un hook roto no le llega hasta que cambia el
   tag.
+- Otro proyecto de la misma máquina puede usar otra versión del plugin, y ninguno afecta al otro.
 
 ### Negativas y costos asumidos
 
@@ -73,6 +89,8 @@ otro proyecto Python y FastAPI.
 - **Una copia dentro de Platita que un script actualiza:** cada versión nueva sería igual un
   pull request de Platita con todo el código del harness.
 - **Dejarlo como estaba:** es lo que frenaba al producto.
+- **El marketplace del propio plugin:** ata a todos los proyectos de una máquina a la misma
+  versión. Fue la primera forma de este ADR, hasta el 29/12/2026.
 
 ---
 

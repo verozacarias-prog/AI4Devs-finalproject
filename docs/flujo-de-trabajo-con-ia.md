@@ -113,17 +113,17 @@ El revisor no corre en un hook, por lo que explica el
 ## Plugin
 
 Dos plugins de Claude Code, habilitados en `.claude/settings.json` para que valgan en cualquier
-clon y no solo en una máquina. Quien clona el repositorio los instala una vez, con
-`/plugin install context7@claude-plugins-official` y
-`claude plugin install fastapi-harness@fastapi-harness --scope project`.
+clon y no solo en una máquina. Quien clona el repositorio los instala una vez: `context7` con
+`/plugin install context7@claude-plugins-official`, y `fastapi-harness` con los dos comandos de
+[cómo colaborar](como-colaborar.md).
 
 | Plugin | Cuándo se usa | Qué hace |
 |---|---|---|
-| `fastapi-harness` | Siempre: los hooks actúan solos, y los comandos y el agente se invocan a mano | Trae los hooks, los comandos y el agente revisor de este documento, en la versión que fija `.claude/settings.json` ([ADR 0032](adr/0032-el-harness-del-asistente-viene-de-un-plugin.md)). Qué frena o pregunta cada hook, y sus límites, está en su [README](https://github.com/verozacarias-prog/fastapi-harness#readme) |
+| `fastapi-harness` | Siempre: los hooks actúan solos, y los comandos y el agente se invocan a mano | Trae los hooks, los comandos y el agente revisor de este documento, en la versión que fija el marketplace propio de Platita ([ADR 0032](adr/0032-el-harness-del-asistente-viene-de-un-plugin.md)). Qué frena o pregunta cada hook, y sus límites, está en su [README](https://github.com/verozacarias-prog/fastapi-harness#readme) |
 | `context7` | Cuando el asistente va a usar una librería y la versión importa | Trae la documentación vigente de esa librería, por versión, en vez de confiar en lo que el modelo recuerda |
 
 Este apartado y el ADR 0032 son los únicos lugares de la especificación que nombran el plugin
-`fastapi-harness`, aparte del comando de instalación de
+`fastapi-harness`, aparte de los comandos de instalación de
 [cómo colaborar](como-colaborar.md). El resto nombra cada pieza por su rol, y esta tabla dice qué es cada rol en
 el plugin:
 
@@ -133,6 +133,7 @@ el plugin:
 | El agente `pr-reviewer` | `fastapi-harness:pr-reviewer` |
 | Los controles de secretos, tests, comandos y suite en verde | Los hooks del plugin, que se describen en su README. Sus casos los prueba el pipeline del plugin |
 | La configuración para Platita | `.claude/fastapi-harness.json` |
+| La versión que usa Platita | `.claude/fastapi-harness/.claude-plugin/marketplace.json` |
 | La salida para explorar en local con la suite en rojo | `HARNESS_ALLOW_RED=1` |
 
 No es una verificación y no suma ninguna dependencia al código: es una consulta que hace el
