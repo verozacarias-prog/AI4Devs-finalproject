@@ -27,7 +27,8 @@ otro proyecto Python y FastAPI.
    El marketplace es propio porque Claude Code los registra por usuario y por nombre, con una
    sola versión: si dos proyectos de una misma máquina comparten el del plugin, actualizar uno
    desinstala el otro. Con un nombre por proyecto, cada uno toma, cambia o quita su versión sin
-   tocar a los demás.
+   tocar a los demás. El archivo está en la carpeta que el plugin reserva para las notas del
+   proyecto a propósito: ahí, cambiarlo pregunta ([ADR 0031](0031-hooks-del-asistente.md)).
 2. **Qué controlan los hooks lo sigue decidiendo el ADR 0031;** este decide de dónde vienen.
    Lo que es solo de Platita está en `.claude/fastapi-harness.json`:
    - `frontend/e2e/compose.env` como archivo que se puede leer;
@@ -81,6 +82,8 @@ otro proyecto Python y FastAPI.
 - Los hooks instalados viven fuera del repositorio, en la caché de plugins de Claude Code. El
   control de que cambiar los hooks pregunta no llega ahí: solo los protege el permiso de Claude
   Code para escribir fuera del directorio de trabajo.
+- Dos copias de Platita en una misma máquina, como un worktree, comparten el nombre
+  `platita-harness` y por lo tanto la versión: la independencia es entre proyectos distintos.
 
 ## Alternativas descartadas
 
