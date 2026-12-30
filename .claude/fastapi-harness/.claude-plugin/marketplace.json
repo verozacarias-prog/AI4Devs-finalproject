@@ -1,0 +1,16 @@
+{
+  "name": "platita-harness",
+  "owner": {
+    "name": "Platita"
+  },
+  "plugins": [
+    {
+      "name": "fastapi-harness",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/verozacarias-prog/fastapi-harness.git",
+        "ref": "v0.4.0"
+      }
+    }
+  ]
+}

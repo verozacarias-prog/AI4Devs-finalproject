@@ -42,8 +42,8 @@ OpenSpec, que Platita no usa.
      deshabilitar algo de uno pregunta.
    - El asistente no puede completar la línea «Aprobado por» de un `spec.md`.
    - Editar una migración que ya está en git pregunta.
-   - Cambiar los hooks o su configuración pregunta, incluidos `.claude/settings.json` y
-     `.claude/fastapi-harness.json`, que son de Platita.
+   - Cambiar los hooks o su configuración pregunta, incluidos `.claude/settings.json`,
+     `.claude/fastapi-harness.json` y la carpeta `.claude/fastapi-harness/`, que son de Platita.
 4. **Cierre del turno** ([§ 13](../../AGENTS.md#13-método-de-trabajo)). Al terminar cada turno
    corren los tests unitarios de la mitad que cambió: el backend, si cambió `backend/app/` o
    `backend/tests/`, y el dashboard, si cambió `frontend/src/`. En rojo, el turno no se cierra.
