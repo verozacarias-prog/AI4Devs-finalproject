@@ -64,7 +64,8 @@ ejecuta los flujos de allá ([documentación viva](../documentacion-viva.md#7-el
       vulnerabilidad que tenga arreglo: la herramienta no filtra por severidad. En el dashboard,
       `npm audit`, que bloquea desde severidad alta. Además, Dependabot propone una vez por
       semana la actualización de las dependencias, incluidas las indirectas del backend, y de las
-      acciones.
+      acciones. El backend, el dashboard y el portal reciben un pull request cada uno con todas
+      sus versiones menores y parches; una versión mayor llega aparte, porque se decide sola.
    6. Análisis de seguridad del código, con CodeQL. Sigue el recorrido de un dato por el
       backend, el dashboard y los flujos de GitHub Actions, y publica lo que encuentra como
       alertas del repositorio. Corre también una vez por semana, porque sus consultas cambian
@@ -117,8 +118,9 @@ ejecuta los flujos de allá ([documentación viva](../documentacion-viva.md#7-el
 - Probar a mano cuesta tokens y exige una clave del proveedor en cada máquina.
 - Las acciones fijadas por hash hay que actualizarlas. Dependabot abre un pull request por
   semana, que alguien tiene que mirar.
-- Los archivos con hashes del backend no se escriben a mano: se regeneran con un script. Dependabot
-  suma pull requests, porque también propone sus dependencias indirectas.
+- Los archivos con hashes del backend no se escriben a mano: se regeneran con un script.
+- En un pull request agrupado de Dependabot, una sola dependencia que falla frena a las demás hasta
+  que se la aparta.
 - La imagen de pgvector se repite en Compose y en el pipeline. Un pull request que actualiza una
   copia falla hasta que alguien edita la otra en el mismo cambio.
 - En un fork, Dependabot y la protección de la rama se habilitan a mano en GitHub. Si nadie lo

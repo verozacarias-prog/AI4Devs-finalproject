@@ -1,7 +1,11 @@
 # Actualización semanal de dependencias (ADR 0021).
 # Dependabot abre los pull requests contra la rama por defecto del repositorio,
-# que hoy es platita-v2, la rama integradora. En un fork hay que
-# habilitarlo a mano, en Settings → Code security.
+# que hoy es platita-v2, la rama integradora. En un fork hay que habilitarlo a
+# mano, en Settings → Code security.
+#
+# El backend, el dashboard y el portal reciben un solo pull request por semana
+# cada uno, con las versiones menores y los parches. Una versión mayor llega en
+# el suyo, porque puede romper algo y se decide aparte.
 #
 version: 2
 updates:
@@ -19,6 +23,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    groups:
+      portal:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /backend
     schedule:
@@ -27,6 +35,10 @@ updates:
     # También las dependencias indirectas: con el árbol fijado por hashes, nada más las sube.
     allow:
       - dependency-type: all
+    groups:
+      backend:
+        patterns: ["*"]
+        update-types: [minor, patch]
   # La imagen base del Dockerfile.
   - package-ecosystem: docker
     directory: /
@@ -52,6 +64,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    groups:
+      dashboard:
+        patterns: ["*"]
+        update-types: [minor, patch]
     ignore:
       # La herramienta que genera los tipos de la API todavía no admite TypeScript 6
       # (ADR 0026). Se quita cuando la admita.
