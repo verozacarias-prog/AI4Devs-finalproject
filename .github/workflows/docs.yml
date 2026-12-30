@@ -3,15 +3,15 @@
 name: Documentación — despliegue
 
 on:
-  # Se publica lo integrado: main y la rama de la entrega en curso. Las ramas
-  # cortas de trabajo no empiezan con feature/, así que no publican nada.
+  # Se publica lo integrado: main, las ramas de entrega y platita-v2, la
+  # integradora de hoy. Las ramas cortas de trabajo no empiezan con feature/ ni
+  # con final-project-, así que no publican nada.
   #
-  # El entorno github-pages solo acepta despliegues desde las ramas que tiene
-  # autorizadas. La rama de la entrega en curso tiene que ser la rama por
-  # defecto de este fork, o el despliegue se rechaza aunque el workflow corra
-  # entero.
+  # El entorno github-pages no restringe las ramas: lo que se publica lo decide
+  # esta lista. Si se le agrega una restricción, hay que autorizar ahí la rama
+  # integradora, o el despliegue se rechaza aunque el workflow corra entero.
   push:
-    branches: [main, 'feature/entrega-*', 'final-project-*']
+    branches: [main, 'feature/entrega-*', 'final-project-*', platita-v2]
     paths:
       - 'docs/**'
       - 'site/**'
@@ -44,7 +44,7 @@ jobs:
       - run: npm run build
         working-directory: site
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site/dist
 

@@ -42,8 +42,8 @@ docs/  ──┬──▶  GitHub lo renderiza directamente, incluidos los diagr
 exige, reescribe los enlaces y extrae los diagramas, que se renderizan en el cliente y se
 verificaron sobre el sitio publicado. Un enlace a otra página de `docs/` va a esa página del
 portal; una imagen de `docs/capturas/` se copia al portal y se enlaza ahí, y cualquier otro
-archivo se enlaza a GitHub, en la rama por defecto del repositorio, que es la de la entrega en
-curso. El fundamento y los problemas concretos que resuelve están en el
+archivo se enlaza a GitHub, en la rama por defecto del repositorio, que hoy es `platita-v2`. El
+fundamento y los problemas concretos que resuelve están en el
 [ADR 0008](adr/0008-astro-starlight-como-portal.md).
 
 `llms.txt` está versionado, a diferencia de los otros dos, porque un agente que clona el
@@ -106,10 +106,9 @@ npm run dev          # servidor local
 npm run build        # construye, y regenera llms.txt
 ```
 
-El portal se publica solo, con `.github/workflows/docs.yml`, en cada integración a la rama de la
-entrega en curso, y otra vez al cerrarla, cuando esa rama llega a `main`. Lo que se integra a
-`platita-v2` no se publica: hasta la devolución de la entrega final, el portal sigue mostrando lo
-entregado.
+El portal se publica solo, con `.github/workflows/docs.yml`, en cada integración a
+`platita-v2`, la rama integradora, que cambie `docs/` o `site/`. También corre con lo que se
+integra a `main` y a las ramas de entrega, y el portal muestra lo último que se publicó.
 
 ## 7. El modelo de ramas
 
@@ -140,17 +139,16 @@ Los pasos, uno por uno, están en [cómo colaborar](como-colaborar.md). Tres det
 GitHub condicionan el modelo y no son evidentes:
 
 - **Las ramas cortas no empiezan con `feature/` ni con `final-project-`.** El flujo que publica el
-  portal corre con cada push a `main`, a `feature/entrega-*` y a `final-project-*`. Una rama de
-  trabajo con esos prefijos publicaría documentación que todavía no se integró. Los controles no
-  lo necesitan: corren al abrir el pull request.
+  portal corre con cada push a `main`, a `platita-v2`, a `feature/entrega-*` y a
+  `final-project-*`. Una rama de trabajo con esos prefijos publicaría documentación que todavía no
+  se integró. Los controles no lo necesitan: corren al abrir el pull request.
 - **En un pull request contra otro repositorio, GitHub ejecuta los workflows del repositorio
   base**, no los de este. Por eso los pull requests de trabajo se abren dentro del fork, contra
   la rama integradora.
-- **El portal se publica desde la rama por defecto.** El entorno `github-pages` acepta solo las
-  ramas que tiene autorizadas, y Dependabot abre sus pull requests contra la rama por defecto.
-  Al abrir una entrega hay que poner su rama como rama por defecto del fork, en
-  `Settings → Branches`, y revisar que esté autorizada en `Settings → Environments →
-  github-pages`.
+- **La rama integradora es la rama por defecto**, que se elige en `Settings → Branches`. Contra
+  ella abre Dependabot sus pull requests, y a ella llevan los enlaces del portal a GitHub. Hoy es
+  `platita-v2`. Qué ramas publican el portal lo decide la lista de `docs.yml`: el entorno
+  `github-pages` no las restringe.
 
 **Abrir una entrega** son tres pasos: la rama nueva desde `main`, ponerla como rama por defecto
 y protegerla. **Cerrarla** es correr `/security-audit` y `/spec-drift proyecto`, repasar la hoja
