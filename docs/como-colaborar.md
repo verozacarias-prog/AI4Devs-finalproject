@@ -18,8 +18,8 @@ el entorno de pruebas, y `main` va a desplegar producción cuando exista. El por
 **Hoy la base es `platita-v2`.** La entrega final quedó congelada en `final-project-VNZ` el 13
 de noviembre de 2026, después del pull request #201: no recibe más cambios y sigue desplegando
 `demo`. El trabajo de la segunda versión se integra en `platita-v2`, que salió de ahí: las ramas
-de trabajo salen de `platita-v2` y vuelven a ella por pull request. `platita-v2` no despliega
-ningún entorno.
+de trabajo salen de `platita-v2` y vuelven a ella por pull request. `platita-v2` es la rama por
+defecto del repositorio y publica el portal, pero no despliega ningún entorno.
 
 | Rama | Sale de | Nombre | Ejemplo |
 |---|---|---|---|
@@ -109,8 +109,8 @@ apagar el de los tests para explorar en local, en su
 **Para abrir y cerrar una entrega.**
 
 - **Abrir:** crear `feature/entrega-<N>-VNZ`, o `final-project-VNZ` para la final, desde `main`;
-  ponerla como rama por defecto del repositorio, porque de ahí se publica el portal y ahí abre
-  Dependabot sus pull requests; y protegerla, con los controles como obligatorios.
+  ponerla como rama por defecto del repositorio, porque ahí abre Dependabot sus pull
+  requests y ahí llevan los enlaces del portal; y protegerla, con los controles como obligatorios.
 - **Cerrar:** correr `/security-audit` y `/spec-drift proyecto`, repasar la
   [hoja de ruta](hoja-de-ruta.md) fila por fila, registrar los
   prompts en el [registro completo](registro-ia.md), y los que cambiaron una decisión también en

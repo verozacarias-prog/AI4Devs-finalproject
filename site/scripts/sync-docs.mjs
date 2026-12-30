@@ -26,8 +26,8 @@ const ROOT = join(SITE, '..');
 const SOURCE = join(ROOT, 'docs');
 const TARGET = join(SITE, 'src', 'content', 'docs');
 const GITHUB = 'https://github.com/verozacarias-prog/AI4Devs-finalproject';
-// HEAD es la rama por defecto del fork, que es la de la entrega en curso: la
-// entrega se presenta desde ahí y nunca llega a main.
+// HEAD es la rama por defecto del repositorio, que hoy es platita-v2, la
+// integradora: ahí está lo que el portal publica.
 const BRANCH = 'HEAD';
 const BLOB = `${GITHUB}/blob/${BRANCH}`;
 // Tiene que coincidir con `base` en astro.config.mjs.
